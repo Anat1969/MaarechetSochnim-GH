@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>המטה</title>
+<meta name="description" content="מנכ&quot;ל ושבעה סוכנים שעובדים בשביל ענת: משפט אחד נכנס, הכרעה אחת יוצאת. התיק והכללים נקראים חיים בכל פתיחה.">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600&family=Chivo:wght@300;500&family=Frank+Ruhl+Libre:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Hebrew:wght@300;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#cover" aria-label="לכריכה">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><polygon points="15,2.5 27,11.5 22.5,26 7.5,26 3,11.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="15" cy="15.5" r="3.2" fill="currentColor"/></svg>
+    <span>המטה</span>
+  </a>
+  <nav class="nav" aria-label="ניווט תוכן">
+    <a href="#open">פתיחה</a><a href="#desk">השולחן<i class="cnt" id="navCnt" hidden></i></a><a href="#team">הסגל</a><a href="#portrait">הדיוקן</a><a href="#sources">מקרא ומקורות</a>
+  </nav>
+  <span class="pulse" id="pulse" title="מתי נקרא התיק מהענן"><i></i><span id="pulseT">קורא מהענן</span></span>
+  <ai-menu chat="https://claude.ai/code/session_018qeN17HZaVwum9RJivYqjd" phone></ai-menu>
+</header>
+
+<main>
+<!-- כריכה: רגש -->
+<section class="view" id="v-cover">
+  <app-cover src="cover.json"><div slot="art" id="art" aria-label="מצפן הזהויות: חמש הזהויות של ענת סביב המנכ&quot;ל, וכל קודקוד רחוק יותר ככל שיש בו יותר אפליקציות"></div></app-cover>
+</section>
+
+<!-- פתיחה: רוח -->
+<section class="view" id="v-open">
+  <div class="head">
+    <div><span class="lbl">פתיחה</span><h1 id="openTitle">המטה עובד, ואת מכריעה</h1></div>
+    <div class="how">
+      <div><span class="lbl">למה</span>הבנייה כבר זולה. מה שיקר הוא הקשב שלך, והחזרה על אותם תיקונים.</div>
+      <div><span class="lbl">מה עושים</span>כותבים למנכ"ל משפט אחד, ומכריעים בלחיצה על מה שמחכה בשולחן.</div>
+      <div><span class="lbl">מה יוצא</span>הסגל בודק, בונה ומוסר תיק ראיות. הדיוקן שלך מתחדד בכל סבב.</div>
+    </div>
+  </div>
+  <div class="steps" id="steps"></div>
+  <div class="two">
+    <div>
+      <h2>איך המטה נשאר חי</h2>
+      <div class="loop">
+        <div><b>התיק:</b> נקרא מתיק האפליקציות בענן בכל פתיחה. אפליקציה חדשה מופיעה כאן לבד.</div>
+        <div><b>הכללים:</b> הסגל עובד לפי Claude-GH. כלל שנכנס שם חל על כל סוכן מיד.</div>
+        <div><b>ההכרעות:</b> לחיצה נשמרת בענן באותו רגע, ונראית בכל מכשיר.</div>
+        <div><b>הלילה:</b> משימה קבועה מעירה את המנכ"ל, והוא מטפל בבקשות ובסיור.</div>
+      </div>
+    </div>
+    <div>
+      <h2>מפת הדפים</h2>
+      <div class="pmap" id="pmap"></div>
+    </div>
+  </div>
+  <div class="ppb">
+    <div class="pb"><span class="lbl">הבעיה</span><br>כ-<b>200</b> ריפו, כפילויות, וכללים שנשברים אף שהם כתובים.</div>
+    <div class="ps"><span class="lbl">הפתרון</span><br>סגל קבוע שכל אחד בו מחזיק הקשר אחר ומוסר הוכחה אחרת.</div>
+    <div class="pi"><span class="lbl">התובנה</span><br>הסוכן החשוב ביותר הוא זה שאומר <b>"זה כבר קיים"</b>.</div>
+  </div>
+</section>
+
+<!-- השולחן: שכל -->
+<section class="view" id="v-desk">
+  <div class="head">
+    <div><span class="lbl">השולחן</span><h1 id="deskTitle">ההכרעות שמחכות לך</h1><p class="note" id="deskNote"></p></div>
+  </div>
+  <div class="page">
+    <aside class="side">
+      <h2>משפט אחד למנכ"ל</h2>
+      <p class="note">מה את רוצה שיקרה. האוצר בודק מיד מה כבר קיים בתיק.</p>
+      <textarea id="req" rows="3" maxlength="600" placeholder="למשל: כלי שמכין לי הרצאה מתוך אפליקציה קיימת" aria-label="משפט אחד למנכ&quot;ל"></textarea>
+      <div class="chips idc" id="reqId" role="group" aria-label="איזו זהות הבקשה משרתת"></div>
+      <div id="verdict" class="verdict" hidden></div>
+      <div class="acts">
+        <button class="btn pri" id="reqSend" disabled>לשלוח למנכ"ל</button>
+        <button class="btn" id="reqCopy" disabled>להעתיק תדריך לשיחה</button>
+      </div>
+      <h3 class="sub">הבקשות שלך</h3>
+      <div class="feed" id="reqs"></div>
+      <h3 class="sub">מה הסגל עשה</h3>
+      <div class="feed" id="logs"></div>
+    </aside>
+    <div class="focus">
+      <div class="rail" role="group" aria-label="סינון הכרעות">
+        <button class="chip" data-f="open" aria-pressed="true">מחכות</button>
+        <button class="chip" data-f="done" aria-pressed="false">הוכרעו</button>
+        <span class="budget" id="budget"></span>
+      </div>
+      <div class="cards" id="cards"></div>
+      <button class="btn more" id="more" hidden></button>
+    </div>
+  </div>
+</section>
+
+<!-- הסגל -->
+<section class="view" id="v-team">
+  <div class="head">
+    <div><span class="lbl">הסגל</span><h1>שמונה כיסאות, וכל אחד רואה משהו אחר</h1><p class="note">סוכן נמדד לפי ההקשר שהוא מחזיק וההוכחה שהוא מוסר, לא לפי התואר.</p></div>
+  </div>
+  <div class="page">
+    <aside class="side" id="agent"></aside>
+    <div class="focus">
+      <div class="table" id="table" aria-label="שולחן המטה"></div>
+      <div class="three">
+        <div><h3>מדרג הסמכויות של המנכ"ל</h3><div id="ladder" class="ladder"></div></div>
+        <div><h3>שלושה מקצבים</h3><div id="rhythm" class="ladder"></div></div>
+        <div><h3>שער הקוד</h3><div class="ladder"><div><b>לא סוכן, בדיקה.</b> עברית, מיזוג, פריסה וצילומי מסך נבדקים בקוד לפני כל מסירה, ולכן אי אפשר לשכנע אותם.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- הדיוקן -->
+<section class="view" id="v-portrait">
+  <div class="head">
+    <div><span class="lbl">הדיוקן</span><h1 id="porTitle">חמש זהויות, תיק אחד</h1><p class="note" id="porNote"></p></div>
+  </div>
+  <div class="page">
+    <aside class="side">
+      <div class="art small" id="art2"></div>
+      <h3 class="sub">מה הלומד קלט מהכללים שלך</h3>
+      <p class="note">השינויים האחרונים ב-Claude-GH. <a href="https://github.com/Anat1969/Claude-GH" target="_blank" rel="noopener">האפיון כממשק</a></p>
+      <div class="feed" id="rules"></div>
+    </aside>
+    <div class="focus">
+      <div class="idrows" id="idrows"></div>
+    </div>
+  </div>
+</section>
+
+<!-- מקרא ומקורות: אמון -->
+<section class="view" id="v-sources">
+  <div class="head">
+    <div><span class="lbl">מקרא ומקורות</span><h1>מה כאן עובדה, ומה הערכה</h1><p class="note">כל מספר במטה מחושב מהתיק החי. הסיווג והכפילויות הם הצעה, וההכרעה שלך.</p></div>
+  </div>
+  <div class="page">
+    <aside class="side">
+      <h3>מקרא</h3>
+      <div class="legend" id="legend"></div>
+      <h3 class="sub">מה עוד חסר</h3>
+      <div class="loop">
+        <div><b>יצירות:</b> שלוש דוגמאות מכל אחד מארבעת התוצרים עוד לא נכתבו.</div>
+        <div><b>סרטון:</b> לכריכה אין עדיין סרטון.</div>
+        <div><b>חיבור ל-Claude-GH:</b> שורת ניתוב שמפעילה את הסגל בכל שיחה מחכה להכרעה שלך בשולחן.</div>
+      </div>
+    </aside>
+    <div class="focus"><div class="srcs" id="srcs"></div></div>
+  </div>
+</section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://appofapp-gh.vercel.app/cover.js"></script>
+<script src="https://appofapp-gh.vercel.app/ai-menu.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
